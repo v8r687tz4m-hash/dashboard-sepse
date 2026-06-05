@@ -1,0 +1,375 @@
+
+<h2 class="sr-only">Dashboard do Protocolo de Sepse — Fevereiro 2026. Indicadores ILAS e ONA com análise por setor, bundle de sepse, mortalidade e demografia.</h2>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.dash { padding: 1rem 0; }
+.section-title { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin: 1.5rem 0 0.75rem; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.kpi { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.85rem 1rem; }
+.kpi .lbl { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; line-height: 1.3; }
+.kpi .val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); line-height: 1; }
+.kpi .sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.kpi.ok .val { color: #0F6E56; }
+.kpi.warn .val { color: #854F0B; }
+.kpi.danger .val { color: #A32D2D; }
+.charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 0.5rem; }
+.chart-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+.chart-card h3 { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.chart-card .sub { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 11px; color: var(--color-text-secondary); }
+.leg-dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 3px; vertical-align: middle; }
+.full-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-top: 0.5rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; font-size: 12px; border-collapse: collapse; }
+th { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-align: center; padding: 6px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); white-space: nowrap; }
+th:first-child { text-align: left; }
+td { padding: 6px 8px; text-align: center; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+td:first-child { text-align: left; font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+tr.total-row td { font-weight: 500; background: var(--color-background-secondary); }
+.badge { display: inline-block; border-radius: 4px; font-size: 11px; padding: 2px 7px; font-weight: 500; }
+.badge.ok { background: #EAF3DE; color: #3B6D11; }
+.badge.warn { background: #FAEEDA; color: #854F0B; }
+.badge.danger { background: #FCEBEB; color: #A32D2D; }
+.badge.na { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+.analise { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-top: 0.5rem; }
+.analise p { font-size: 13px; color: var(--color-text-primary); line-height: 1.7; margin-bottom: 0.6rem; }
+.analise p:last-child { margin-bottom: 0; }
+.highlight { background: #E1F5EE; color: #085041; border-radius: 3px; padding: 0 4px; font-weight: 500; }
+.highlight.r { background: #FCEBEB; color: #791F1F; }
+.highlight.a { background: #FAEEDA; color: #633806; }
+.divider { height: 0.5px; background: var(--color-border-tertiary); margin: 1.25rem 0 0; }
+.meta { font-size: 11px; color: var(--color-text-secondary); margin-top: 1rem; line-height: 1.6; }
+</style>
+
+<div class="dash">
+
+<div class="kpi-grid">
+  <div class="kpi ok">
+    <div class="lbl">Protocolo aberto</div>
+    <div class="val">100%</div>
+    <div class="sub">16/16 pacientes</div>
+  </div>
+  <div class="kpi">
+    <div class="lbl">Total de casos</div>
+    <div class="val">16</div>
+    <div class="sub">Fevereiro 2026</div>
+  </div>
+  <div class="kpi warn">
+    <div class="lbl">Choque séptico</div>
+    <div class="val">50%</div>
+    <div class="sub">8/16 pacientes</div>
+  </div>
+  <div class="kpi">
+    <div class="lbl">Cuidados paliativos</div>
+    <div class="val">6</div>
+    <div class="sub">37,5% da coorte</div>
+  </div>
+  <div class="kpi danger">
+    <div class="lbl">Mortalidade*</div>
+    <div class="val">20%</div>
+    <div class="sub">sem paliativos: 2/10</div>
+  </div>
+  <div class="kpi">
+    <div class="lbl">Mediana de idade</div>
+    <div class="val">70,5</div>
+    <div class="sub">anos (adultos)</div>
+  </div>
+</div>
+
+<p class="section-title">Bundle de sepse — pacientes sem cuidados paliativos (n=10)</p>
+<div class="kpi-grid">
+  <div class="kpi ok">
+    <div class="lbl">ATB na 1ª hora</div>
+    <div class="val">90%</div>
+    <div class="sub">9/10</div>
+  </div>
+  <div class="kpi ok">
+    <div class="lbl">HMC antes do ATB</div>
+    <div class="val">90%</div>
+    <div class="sub">9/10</div>
+  </div>
+  <div class="kpi ok">
+    <div class="lbl">Lactato adequado</div>
+    <div class="val">100%</div>
+    <div class="sub">10/10</div>
+  </div>
+  <div class="kpi ok">
+    <div class="lbl">Bundle completo</div>
+    <div class="val">90%</div>
+    <div class="sub">9/10</div>
+  </div>
+</div>
+
+<p class="section-title">Indicadores por gráfico</p>
+<div class="charts-row">
+  <div class="chart-card">
+    <h3>Bundle por setor (%)</h3>
+    <p class="sub">Sem cuidados paliativos — metas ILAS: ≥80%</p>
+    <div class="legend">
+      <span><span class="leg-dot" style="background:#1D9E75"></span>ATB 1h</span>
+      <span><span class="leg-dot" style="background:#378ADD"></span>HMC antes</span>
+      <span><span class="leg-dot" style="background:#BA7517"></span>Lactato</span>
+      <span><span class="leg-dot" style="background:#534AB7"></span>Bundle</span>
+    </div>
+    <div style="position:relative;width:100%;height:220px;">
+      <canvas id="c1" role="img" aria-label="Gráfico de barras agrupadas do bundle de sepse por setor: PA e CTI Adulto e CTI Neo com 100%; Setor 300 com ATB e HMC em 0%; Setor 400 com 100%.">Bundle por setor.</canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <h3>Foco infeccioso</h3>
+    <p class="sub">Distribuição dos 16 pacientes</p>
+    <div class="legend">
+      <span><span class="leg-dot" style="background:#378ADD"></span>Pulmonar 44%</span>
+      <span><span class="leg-dot" style="background:#1D9E75"></span>Urinário 31%</span>
+      <span><span class="leg-dot" style="background:#BA7517"></span>Precoce 13%</span>
+      <span><span class="leg-dot" style="background:#D4537E"></span>Cutâneo 6%</span>
+      <span><span class="leg-dot" style="background:#888780"></span>Nd 6%</span>
+    </div>
+    <div style="position:relative;width:100%;height:220px;">
+      <canvas id="c2" role="img" aria-label="Gráfico de pizza: pulmonar 7, urinário 5, precoce 2, cutâneo 1, não definido 1.">Focos infecciosos.</canvas>
+    </div>
+  </div>
+</div>
+
+<div class="charts-row" style="margin-top:16px;">
+  <div class="chart-card">
+    <h3>Mortalidade por setor</h3>
+    <p class="sub">Excluídos óbitos em cuidados paliativos</p>
+    <div style="position:relative;width:100%;height:200px;">
+      <canvas id="c3" role="img" aria-label="Mortalidade sem paliativos: PA 0%, CTI Adulto 100%, demais 0%.">Mortalidade por setor.</canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <h3>Distribuição por sexo e setor</h3>
+    <p class="sub">Total de pacientes</p>
+    <div class="legend">
+      <span><span class="leg-dot" style="background:#378ADD"></span>Masculino</span>
+      <span><span class="leg-dot" style="background:#D4537E"></span>Feminino</span>
+    </div>
+    <div style="position:relative;width:100%;height:200px;">
+      <canvas id="c4" role="img" aria-label="Distribuição de sexo por setor.">Sexo por setor.</canvas>
+    </div>
+  </div>
+</div>
+
+<p class="section-title">Tabela de indicadores por setor</p>
+<div class="full-card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Setor</th>
+          <th>N</th>
+          <th>Sem pal.</th>
+          <th>ATB 1h</th>
+          <th>HMC antes</th>
+          <th>Lactato</th>
+          <th>Bundle</th>
+          <th>Óbito*</th>
+          <th>Choque</th>
+          <th>Mediana<br>idade</th>
+          <th>M/F</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>200</td>
+          <td>1</td>
+          <td>0</td>
+          <td><span class="badge na">—</span></td>
+          <td><span class="badge na">—</span></td>
+          <td><span class="badge na">—</span></td>
+          <td><span class="badge na">—</span></td>
+          <td><span class="badge na">—</span></td>
+          <td>0%</td>
+          <td>66</td>
+          <td>0M/1F</td>
+        </tr>
+        <tr>
+          <td>300</td>
+          <td>2</td>
+          <td>1</td>
+          <td><span class="badge danger">0%</span></td>
+          <td><span class="badge danger">0%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge danger">0%</span></td>
+          <td><span class="badge ok">0%</span></td>
+          <td>50%</td>
+          <td>66</td>
+          <td>1M/1F</td>
+        </tr>
+        <tr>
+          <td>400</td>
+          <td>2</td>
+          <td>1</td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">0%</span></td>
+          <td>50%</td>
+          <td>75,5</td>
+          <td>0M/2F</td>
+        </tr>
+        <tr>
+          <td>PA</td>
+          <td>6</td>
+          <td>4</td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">0%</span></td>
+          <td>33%</td>
+          <td>76</td>
+          <td>2M/4F</td>
+        </tr>
+        <tr>
+          <td>CTI Adulto</td>
+          <td>3</td>
+          <td>2</td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge danger">100%</span></td>
+          <td>100%</td>
+          <td>69</td>
+          <td>2M/1F</td>
+        </tr>
+        <tr>
+          <td>CTI Neo</td>
+          <td>2</td>
+          <td>2</td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">0%</span></td>
+          <td>50%</td>
+          <td>—</td>
+          <td>2M/0F</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total</td>
+          <td>16</td>
+          <td>10</td>
+          <td><span class="badge ok">90%</span></td>
+          <td><span class="badge ok">90%</span></td>
+          <td><span class="badge ok">100%</span></td>
+          <td><span class="badge ok">90%</span></td>
+          <td><span class="badge warn">20%</span></td>
+          <td>50%</td>
+          <td>70,5</td>
+          <td>7M/9F</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<p class="section-title">Análise descritiva</p>
+<div class="analise">
+  <p><strong>Abertura de protocolo:</strong> Em fevereiro de 2026, foram notificados <span class="highlight">16 casos de sepse</span>, com taxa de abertura de protocolo de <span class="highlight">100%</span>, resultado excelente e acima da meta ILAS (≥80%). Todos os casos foram identificados e registrados no sistema.</p>
+  <p><strong>Perfil demográfico:</strong> Predomínio do sexo feminino (9F/7M). Mediana de idade de 70,5 anos nos adultos, com perfil de paciente idoso e vulnerável. O foco infeccioso mais prevalente foi o <span class="highlight">pulmonar (44%)</span>, seguido de urinário (31%), padrão compatível com a literatura para populações idosas hospitalizadas.</p>
+  <p><strong>Cuidados paliativos:</strong> <span class="highlight a">6 pacientes (37,5%)</span> estavam em regime de cuidados paliativos — proporção elevada, refletindo o perfil de alta complexidade e terminalidade da instituição. Esses casos foram excluídos da análise do bundle e da mortalidade ajustada.</p>
+  <p><strong>Bundle de sepse (sem paliativos, n=10):</strong> ATB na 1ª hora em <span class="highlight">90% (9/10)</span>, hemoculturas antes do ATB em <span class="highlight">90% (9/10)</span> e lactato adequado em <span class="highlight">100%</span>. Bundle completo em <span class="highlight">90%</span> — excelente desempenho, superando a meta ILAS de 80%. O caso não conforme no Setor 300 (n=1 sem paliativos) não recebeu ATB nem HMC, necessitando investigação.</p>
+  <p><strong>Choque séptico:</strong> Alta prevalência de <span class="highlight a">50% (8/16)</span>, compatível com gravidade da coorte. CTI Adulto apresentou 100% de choque entre seus pacientes.</p>
+  <p><strong>Mortalidade (excluídos paliativos):</strong> <span class="highlight r">20% (2/10)</span>. Ambos os óbitos ocorreram no <span class="highlight r">CTI Adulto</span>, setor com 100% de mortalidade entre os pacientes sem paliativos — dado de alerta que justifica análise aprofundada de gravidade (SAPS incompleto nos dados). O PA, 400 e CTI Neo registraram zero óbitos fora do regime paliativo.</p>
+</div>
+
+<div class="meta">* Mortalidade calculada excluindo pacientes em cuidados paliativos. Lactato adequado = coletado (sim) ou não se aplica ao caso. Bundle = ATB 1h + HMC antes + Lactato adequado. CTI Adulto inclui CTI II, CTI II 02 e CTI II 04.</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const gridC = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+const textC = isDark ? '#B4B2A9' : '#5F5E5A';
+const baseOpts = {
+  responsive: true, maintainAspectRatio: false,
+  plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.raw}%` } } }
+};
+
+const setores = ['300','400','PA','CTI Adulto','CTI Neo'];
+const atbData = [0,100,100,100,100];
+const hmcData = [0,100,100,100,100];
+const lacData = [100,100,100,100,100];
+const bunData = [0,100,100,100,100];
+
+new Chart(document.getElementById('c1'), {
+  type: 'bar',
+  data: {
+    labels: setores,
+    datasets: [
+      { label: 'ATB 1h', data: atbData, backgroundColor: '#1D9E75', borderRadius: 3, borderSkipped: false },
+      { label: 'HMC antes', data: hmcData, backgroundColor: '#378ADD', borderRadius: 3, borderSkipped: false },
+      { label: 'Lactato', data: lacData, backgroundColor: '#BA7517', borderRadius: 3, borderSkipped: false },
+      { label: 'Bundle', data: bunData, backgroundColor: '#534AB7', borderRadius: 3, borderSkipped: false },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` } },
+      annotation: {}
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: textC, font: { size: 11 } } },
+      y: { min: 0, max: 110, grid: { color: gridC }, ticks: { color: textC, font: { size: 11 }, callback: v => v + '%', stepSize: 25 } }
+    }
+  }
+});
+
+new Chart(document.getElementById('c2'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Pulmonar','Urinário','Precoce','Cutâneo','Não def.'],
+    datasets: [{ data: [7,5,2,1,1], backgroundColor: ['#378ADD','#1D9E75','#BA7517','#D4537E','#888780'], borderWidth: 2, borderColor: isDark ? '#2C2C2A' : '#fff', hoverOffset: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw} (${Math.round(ctx.raw/16*100)}%)` } } },
+    cutout: '58%'
+  }
+});
+
+new Chart(document.getElementById('c3'), {
+  type: 'bar',
+  data: {
+    labels: ['200','300','400','PA','CTI Adulto','CTI Neo'],
+    datasets: [{ label: 'Mortalidade', data: [null,0,0,0,100,0], backgroundColor: (ctx) => ctx.raw >= 50 ? '#E24B4A' : '#1D9E75', borderRadius: 4, borderSkipped: false }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.raw === null ? ' N/A (todos paliativos)' : ` ${ctx.raw}%` } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: textC, font: { size: 11 } } },
+      y: { min: 0, max: 110, grid: { color: gridC }, ticks: { color: textC, font: { size: 11 }, callback: v => v + '%', stepSize: 25 } }
+    }
+  }
+});
+
+new Chart(document.getElementById('c4'), {
+  type: 'bar',
+  data: {
+    labels: ['200','300','400','PA','CTI Adulto','CTI Neo'],
+    datasets: [
+      { label: 'Masculino', data: [0,1,0,2,2,2], backgroundColor: '#378ADD', borderRadius: 3, borderSkipped: false },
+      { label: 'Feminino', data: [1,1,2,4,1,0], backgroundColor: '#D4537E', borderRadius: 3, borderSkipped: false },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}` } } },
+    scales: {
+      x: { stacked: false, grid: { display: false }, ticks: { color: textC, font: { size: 11 } } },
+      y: { stacked: false, grid: { color: gridC }, ticks: { color: textC, font: { size: 11 }, stepSize: 1 } }
+    }
+  }
+});
+</script>
